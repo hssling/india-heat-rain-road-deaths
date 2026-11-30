@@ -5,7 +5,7 @@ This repository holds data and code for an analysis of monthly road traffic deat
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24061153.svg)](https://doi.org/10.5281/zenodo.24061153)
 [![reproduce-and-verify](https://github.com/hssling/india-heat-rain-road-deaths/actions/workflows/verify.yml/badge.svg)](https://github.com/hssling/india-heat-rain-road-deaths/actions/workflows/verify.yml)
 
-**Status.** The accompanying manuscript is being submitted for publication. Please cite this archive until the article is out: Siddalingaiah H S. *Temperature and rainfall anomalies and road traffic deaths in 22 Indian states, 2014–2024: data and code* (v1.2.0). Zenodo; 2026. https://doi.org/10.5281/zenodo.24061153 (concept DOI, always resolves to the latest version).
+**Status.** The accompanying manuscript is being submitted for publication. Please cite this archive until the article is out: Siddalingaiah H S. *Temperature and rainfall anomalies and road traffic deaths in 22 Indian states, 2014–2024: data and code* (v1.2.0). Zenodo; 2026. https://doi.org/10.5281/zenodo.24691318 (this version; the concept DOI https://doi.org/10.5281/zenodo.24061153 always resolves to the latest version).
 
 **v1.2.0 (2026-11-30).**
 - Weather exposures were rebuilt on a complete 2011 district geography (`src/geography.py`). v1.1.0 left about 7% of India uncovered and weighted 18 state outline polygons as districts. Estimates shift by at most 0.58 percentage points.
