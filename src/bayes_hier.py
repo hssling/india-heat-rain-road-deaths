@@ -83,12 +83,23 @@ lin = lambda cols: np.einsum("dnk,nk->dn", B[:, :, cols], Xn[:, cols])
 mu_obs = np.exp(base + lin([0, 1, 2, 3]))
 acc = {"heat: same-month excess from above-normal months": np.exp(base + lin([1, 2, 3])) * 0 + (np.exp(base + lin([0, 1, 2, 3])) - np.exp(base + lin([1, 2, 3]))) * (Xn[:, 0] > 0),
        "heat: net (both lags), all months": mu_obs - np.exp(base + lin([2, 3])),
+       # like-for-like hot-month accounting: next-month deficit caused by above-normal months (T_{t-1} > 0)
+       "heat: next-month deficit after above-normal months": (mu_obs - np.exp(base + lin([0, 2, 3]))) * (Xn[:, 1] > 0),
        "rain: net (both lags), all months": mu_obs - np.exp(base + lin([0, 1]))}
 yrs = (len(d) / S) / 12
+tots = {}
 for lab, arr in acc.items():
-    tot = arr.sum(1)
+    tot = arr.sum(1); tots[lab] = tot
     m_, l_, h_ = np.percentile(tot, [50, 2.5, 97.5])
     rows.append(dict(quantity=f"deaths 2014-2024, {lab}", median=m_, lo=l_, hi=h_, p_positive=float((tot > 0).mean())))
+# share of the hot-month same-month excess offset by the deficit in the following month (per draw; like-for-like).
+# The as-submitted '89%' compared the hot-month excess with the net over ALL months (cold months included): invalid.
+exc = tots["heat: same-month excess from above-normal months"]; dfc = -tots["heat: next-month deficit after above-normal months"]
+share = 100 * dfc / exc
+for lab, v in (("hot months: net toll (same-month excess minus next-month deficit)", exc - dfc),
+               ("hot months: % of same-month excess offset next month", share)):
+    m_, l_, h_ = np.percentile(v, [50, 2.5, 97.5])
+    rows.append(dict(quantity=f"deaths 2014-2024, {lab}", median=m_, lo=l_, hi=h_, p_positive=float((v > 0).mean())))
 
 # ---- projection contrast: sustained uniform warming applied to T and T1 (anomalies vs the 1991-2020 normal) ----
 for dT in (1.0, 2.0):

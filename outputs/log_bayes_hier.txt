@@ -1,42 +1,45 @@
 22 states, 2750 state-months, 264 state x calendar-month cells, 125 months
-sampled in 106s; divergences 0
-mu_beta mean [ 0.0126 -0.009  -0.0124 -0.0105] | r_hat [1.    1.    1.    0.999] | n_eff [4552 4536 4255 3533]
-tau mean [0.0035 0.0052 0.0081 0.0083] | r_hat [1.002 1.001 1.002 1.001] | n_eff [2561 1786 1999 1952]
-phi mean 72.2938 | r_hat 1.0 | n_eff 3112
-                                                             quantity   median        lo        hi  p_positive
-                                               heat same month (+1 C)    1.260     0.439     2.109       0.997
-                                               heat next month (+1 C)   -0.893    -1.734    -0.077       0.016
-                                                   heat net 0-1 month    0.356    -0.597     1.323       0.770
-                                            rain same month (+100 mm)   -1.232    -2.436     0.061       0.032
-                                            rain next month (+100 mm)   -1.044    -2.203     0.183       0.040
-                                                   rain net 0-1 month   -2.267    -3.917    -0.543       0.005
-   deaths 2014-2024, heat: same-month excess from above-normal months 9852.009  3373.394 16296.242       0.998
-                  deaths 2014-2024, heat: net (both lags), all months 1098.948 -1147.111  3242.889       0.836
-                  deaths 2014-2024, rain: net (both lags), all months -480.308 -1106.197   151.582       0.065
-  projection +1 C sustained: naive same-month model (% annual deaths)    1.260     0.439     2.109       0.997
-projection +1 C sustained: displacement-aware model (% annual deaths)    0.356    -0.597     1.323       0.770
-  projection +2 C sustained: naive same-month model (% annual deaths)    2.537     0.881     4.263       0.997
-projection +2 C sustained: displacement-aware model (% annual deaths)    0.713    -1.190     2.664       0.770
+sampled in 454s; divergences 0
+mu_beta mean [ 0.0125 -0.009  -0.0128 -0.0106] | r_hat [1. 1. 1. 1.] | n_eff [4200 4262 4390 3229]
+tau mean [0.0034 0.0051 0.0079 0.0087] | r_hat [1.001 1.002 1.001 1.001] | n_eff [2610 1719 1980 1821]
+phi mean 72.2598 | r_hat 1.0 | n_eff 3365
+                                                                           quantity    median         lo        hi  p_positive
+                                                             heat same month (+1 C)     1.271      0.426     2.089       0.998
+                                                             heat next month (+1 C)    -0.891     -1.722    -0.058       0.019
+                                                                 heat net 0-1 month     0.355     -0.633     1.326       0.763
+                                                          rain same month (+100 mm)    -1.272     -2.481     0.033       0.029
+                                                          rain next month (+100 mm)    -1.050     -2.310     0.190       0.048
+                                                                 rain net 0-1 month    -2.336     -3.971    -0.556       0.006
+                 deaths 2014-2024, heat: same-month excess from above-normal months  9887.893   3408.120 16220.023       0.998
+                                deaths 2014-2024, heat: net (both lags), all months  1075.151  -1142.474  3244.491       0.827
+               deaths 2014-2024, heat: next-month deficit after above-normal months -7133.120 -13311.169  -688.852       0.014
+                                deaths 2014-2024, rain: net (both lags), all months  -535.869  -1162.420   183.522       0.064
+deaths 2014-2024, hot months: net toll (same-month excess minus next-month deficit)  2718.424  -4441.445  9995.068       0.767
+             deaths 2014-2024, hot months: % of same-month excess offset next month    71.931      9.400   184.333       0.986
+                projection +1 C sustained: naive same-month model (% annual deaths)     1.271      0.426     2.089       0.998
+              projection +1 C sustained: displacement-aware model (% annual deaths)     0.355     -0.633     1.326       0.763
+                projection +2 C sustained: naive same-month model (% annual deaths)     2.559      0.853     4.222       0.998
+              projection +2 C sustained: displacement-aware model (% annual deaths)     0.711     -1.261     2.670       0.763
            state  heat_net_med  heat_net_lo  heat_net_hi  rain_net_med  rain_net_lo  rain_net_hi
-  Andhra Pradesh          0.50        -1.02         2.17         -2.41        -5.34         0.51
-           Assam          0.39        -1.25         1.95         -2.53        -5.48         0.25
-           Bihar          0.11        -1.75         1.64         -2.48        -5.39         0.16
-    Chhattisgarh          0.08        -1.68         1.45         -2.17        -4.97         1.06
-           Delhi          0.08        -1.56         1.47         -2.80        -6.28        -0.04
-         Gujarat          0.70        -0.69         2.62         -3.13        -6.19        -0.80
-         Haryana          0.79        -0.47         2.36         -2.58        -6.05         0.39
-Himachal Pradesh          0.77        -0.64         2.52         -2.83        -6.44        -0.15
-    J&K & Ladakh          0.20        -1.37         1.66         -1.93        -4.50         1.67
-       Jharkhand          0.31        -1.26         1.91         -2.04        -4.74         1.20
-       Karnataka          0.52        -1.05         2.23         -2.47        -5.41         0.27
-          Kerala          0.20        -1.68         1.76         -2.54        -4.58        -0.51
-  Madhya Pradesh          0.13        -1.42         1.48         -1.36        -3.87         2.43
-     Maharashtra          0.13        -1.62         1.57         -2.46        -5.03         0.28
-          Odisha          0.30        -1.41         1.89         -1.93        -4.85         1.53
-          Punjab          0.74        -0.49         2.26         -2.21        -5.25         1.06
-       Rajasthan          0.16        -1.35         1.46         -2.49        -5.62         0.42
-      Tamil Nadu          0.20        -1.60         1.69         -1.87        -4.29         1.20
-       Telangana          0.18        -1.68         1.64         -1.93        -4.38         1.36
-   Uttar Pradesh          0.57        -0.80         2.04         -1.97        -4.75         1.41
-     Uttarakhand          0.43        -1.00         1.99         -1.81        -4.38         1.77
-     West Bengal          0.43        -1.09         2.10         -2.19        -4.79         0.79
+  Andhra Pradesh          0.50        -1.06         2.17         -2.50        -5.46         0.44
+           Assam          0.37        -1.19         1.97         -2.58        -5.69         0.39
+           Bihar          0.13        -1.66         1.57         -2.49        -5.47         0.21
+    Chhattisgarh          0.07        -1.69         1.47         -2.23        -5.03         1.02
+           Delhi          0.08        -1.55         1.48         -2.83        -6.33        -0.02
+         Gujarat          0.70        -0.70         2.44         -3.21        -6.15        -1.00
+         Haryana          0.79        -0.47         2.37         -2.63        -5.92         0.29
+Himachal Pradesh          0.77        -0.62         2.57         -2.99        -6.88        -0.22
+    J&K & Ladakh          0.25        -1.41         1.70         -1.94        -4.47         1.52
+       Jharkhand          0.33        -1.32         1.90         -2.10        -4.81         1.22
+       Karnataka          0.50        -0.98         2.23         -2.54        -5.27         0.24
+          Kerala          0.22        -1.70         1.72         -2.58        -4.51        -0.63
+  Madhya Pradesh          0.15        -1.43         1.51         -1.37        -3.90         2.63
+     Maharashtra          0.11        -1.65         1.52         -2.53        -5.10         0.07
+          Odisha          0.26        -1.41         1.91         -1.99        -4.83         1.48
+          Punjab          0.73        -0.53         2.23         -2.26        -5.41         0.96
+       Rajasthan          0.14        -1.31         1.47         -2.52        -5.69         0.43
+      Tamil Nadu          0.20        -1.56         1.70         -1.90        -4.39         1.43
+       Telangana          0.17        -1.55         1.67         -1.98        -4.46         1.26
+   Uttar Pradesh          0.55        -0.79         2.04         -2.04        -4.76         1.50
+     Uttarakhand          0.44        -0.94         1.98         -1.87        -4.49         1.87
+     West Bengal          0.43        -1.06         2.08         -2.24        -4.85         0.74

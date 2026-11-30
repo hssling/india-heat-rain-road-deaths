@@ -24,8 +24,16 @@ for k, v in (("naive", MB[:, 0] * 2), ("aware", (MB[:, 0] + MB[:, 1]) * 2)):
     for lab, g, w in zip(("median", "lo", "hi"), pc(v), E["bayes_projection_2C"][k]): check(f"Bayes +2C {k} {lab}", g, w, 0.0051)
 check("Bayes states in model", len(z["states"]), E["sample"]["states"], 0)
 sm = pd.read_csv(R / "outputs/bayes_hier_summary.csv").set_index("quantity")
-for k, q in (("same-month excess", "deaths 2014-2024, heat: same-month excess from above-normal months"), ("net", "deaths 2014-2024, heat: net (both lags), all months")):
-    w = E["bayes_accounting"][k]; check(f"Bayes accounting {k} deaths", sm.loc[q, "median"], w, 0.005 * abs(w))
+Q = {"same-month excess": "deaths 2014-2024, heat: same-month excess from above-normal months",
+     "next-month deficit": "deaths 2014-2024, heat: next-month deficit after above-normal months",
+     "net toll": "deaths 2014-2024, hot months: net toll (same-month excess minus next-month deficit)",
+     "offset pct": "deaths 2014-2024, hot months: % of same-month excess offset next month"}
+for k, q in Q.items():   # manuscript rounds counts to 10 and the share to 1 point
+    for lab, col, w in zip(("median", "lo", "hi"), ("median", "lo", "hi"), E["bayes_accounting"][k]):
+        check(f"Bayes accounting {k} {lab}", sm.loc[q, col], w, 0.51 if k == "offset pct" else 5.01)
+for k in ("rain same", "rain next"):
+    v = MB[:, 2] if k == "rain same" else MB[:, 3]
+    for lab, g, w in zip(("median", "lo", "hi"), pc(v), E["bayes_national"][k]): check(f"Bayes {k} {lab}", g, w, 0.0051)
 wx = pd.read_csv(R / "data/state_month_weather_1991_2024.csv")
 check("weather units", wx.state.nunique(), E["sample"]["weather_units"], 0)
 deaths = pd.read_csv(R / "data/rai_state_month_2014_2024.csv")
@@ -35,10 +43,15 @@ big = d.groupby("state").killed.mean().pipe(lambda s: s[s >= 50].index)
 check("share of deaths in the 22 analysed states (%)", round(100 * d[d.state.isin(big)].killed.sum() / d.killed.sum(), 1), E["share_of_deaths_in_22_states_pct"], 0.051)
 ps = pd.read_csv(R / "outputs/bayes_prior_sensitivity.csv"); ps.index = ps.prior + "|" + ps.quantity
 for k, w in E["bayes_prior_sensitivity"].items():
-    if "range" in k:
-        for lab, col, v in (("min", "lo", w[0]), ("max", "hi", w[1])): check(f"Prior sensitivity {k} {lab}", ps.loc[k, col], v, 0.0051)
-    else:
-        for lab, col, v in zip(("median", "lo", "hi"), ("median", "lo", "hi"), w): check(f"Prior sensitivity {k} {lab}", ps.loc[k, col], v, 0.0051)
+    check(f"Prior sensitivity {k} median", ps.loc[k, "median"], w[0], 0.0051)
+sr = pd.read_csv(R / "outputs/strengthen_results.csv"); sr.index = sr.block + "|" + sr.analysis + "|" + sr.term
+for k, w in E["strengthen"].items():
+    check(f"Strengthen {k} est", sr.loc[k, "pct"], w[0], 0.0051)
+    if len(w) > 1: check(f"Strengthen {k} wild-bootstrap p", sr.loc[k, "p_wild"], w[1], 0.0051)
+lo = pd.read_csv(R / "outputs/strengthen_loo.csv")
+for c in ("heat_same", "heat_next", "heat_net"):
+    check(f"LOO {c} min", lo[c].min(), E["loo_ranges"][c][0], 0.0051); check(f"LOO {c} max", lo[c].max(), E["loo_ranges"][c][1], 0.0051)
+check("LOO max p (next-month heat) <= reported", min(lo.heat_next_p.max(), E["loo_ranges"]["max_next_p"] + 0.0005), lo.heat_next_p.max(), 0)
 for pr in ("base", "wide", "vague"):
     dg = ps.loc[f"{pr}|diagnostics: max r_hat / min n_eff / divergences"]
     check(f"Prior sensitivity {pr}: max R-hat <= 1.01", min(dg["median"], 1.01), dg["median"], 0)

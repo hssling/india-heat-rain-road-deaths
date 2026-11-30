@@ -1,0 +1,44 @@
+geography: dropping 18 unnamed whole-state outline polygons
+geography: 91 post-2011 pieces (223,343 km2) returned to their 2011 parent districts
+districts 656, population 1,173,904,864; imputed weights 38
+Telangana districts: 33
+1991 done
+1992 done
+1993 done
+1994 done
+1995 done
+1996 done
+1997 done
+1998 done
+1999 done
+2000 done
+2001 done
+2002 done
+2003 done
+2004 done
+2005 done
+2006 done
+2007 done
+2008 done
+2009 done
+2010 done
+2011 done
+2012 done
+2013 done
+2014 done
+2015 done
+2016 done
+2017 done
+2018 done
+2019 done
+2020 done
+2021 done
+2022 done
+2023 done
+2024 done
+saved (14280, 17) | states: 35
+metric    tmax_mean       hot40       rain_total       
+               mean   max  mean   max       mean    max
+state                                                  
+Kerala         30.7  34.5   0.0   0.0      236.9  786.8
+Rajasthan      32.5  42.6   3.8  26.2       69.4  382.5

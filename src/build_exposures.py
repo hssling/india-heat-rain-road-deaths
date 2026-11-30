@@ -1,7 +1,7 @@
 """Population-weighted state-month weather exposures from IMD gridded daily data, 1991-2024.
 
 Inputs : IMD gridded daily rainfall (0.25 deg) and max/min temperature (1 deg), via imdlib (data/imd/<var>/<yr>.grd)
-         Census 2011 district polygons (districts_v2.geojson, year '2011_c') + populations (census2011.csv)
+         Census 2011 district polygons with complete territory (src/geography.py) + populations (census2011.csv)
 Method : each district takes the grid cells whose centres fall inside it (nearest cell to its centroid if none);
          district-day value = mean of those cells; state-month value = Census-2011-population-weighted mean of
          district-month values. Units match the road-death panel: Telangana's 10 districts are split out of Andhra
@@ -19,27 +19,16 @@ P = pathlib.Path(__file__).resolve().parents[1]
 A = P / "data/raw"   # census2011.csv (included) + districts_v2.geojson (see README)
 IMD = P / "data/imd"
 YEARS = range(1991, 2025)
-TELANGANA = {"adilabad", "nizamabad", "karimnagar", "medak", "hyderabad", "rangareddy", "ranga reddy", "mahbubnagar",
-             "mahabubnagar", "nalgonda", "warangal", "khammam"}
-UNIT = {"Jammu and Kashmir": "J&K & Ladakh", "Ladakh": "J&K & Ladakh",
-        "Dadra and Nagar Haveli and Daman and Diu": "DNH & DD", "Andaman and Nicobar Islands": "Andaman & Nicobar"}
-
 # ---- districts with population ----
-g = gpd.read_file(A / "districts_v2.geojson")
-# the boundary file mixes vintages: Telangana exists only as its post-2016 districts, so a '2011_c' filter alone
-# silently drops the whole state. Take 2011 districts plus Telangana's current ones; Census 2011 populations do not
-# exist for the new Telangana districts, so within Telangana the (median-filled) weights are near-equal.
-g = g[(g.year == "2011_c") | (g.st_nm == "Telangana")].copy()
-c = pd.read_csv(A / "census2011.csv")
-g["code"] = pd.to_numeric(g.dt_code, errors="coerce")
-g = g.merge(c[["District code", "District name", "Population"]], left_on="code", right_on="District code", how="left")
-miss = g.Population.isna()
-byname = c.assign(k=c["District name"].str.lower().str.strip()).drop_duplicates("k").set_index("k").Population
-g.loc[miss, "Population"] = g.loc[miss, "district"].str.lower().str.strip().map(byname)
-print(f"districts {len(g)}, population matched {g.Population.notna().sum()} ({g.Population.sum():,.0f} people)")
-g["Population"] = g.Population.fillna(g.Population.median())          # few unmatched: median, reported above
-g["unit"] = g.st_nm.map(lambda s: UNIT.get(s, s))
-g.loc[(g.st_nm == "Andhra Pradesh") & g.district.str.lower().str.strip().isin(TELANGANA), "unit"] = "Telangana"
+# Complete 2011-Census geography (src/geography.py, shared with the heat-recording project): post-2011 territory
+# returned to its 2011 parent district, unnamed whole-state outline polygons dropped, Telangana weighted by area share
+# of its 2011 population. The as-submitted version (AAP, 2026-11-09) took '2011_c' rows directly, which left ~7% of
+# India uncovered (coasts/borders, e.g. Chhattisgarh, Tamil Nadu, Saurashtra) and weighted 18 state outlines as districts.
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from geography import districts  # noqa: E402
+g = districts()
+print(f"districts {len(g)}, population {g.Population.sum():,.0f}; imputed weights {int(g.pop_imputed.sum())}")
 print("Telangana districts:", (g.unit == "Telangana").sum())
 
 

@@ -23,6 +23,7 @@ wx = pd.read_csv(P / "data/state_month_weather_1991_2024.csv", parse_dates=["dat
 for v in ("tmax_mean_anom", "rain_total_anom"):
     wx[f"{v}_lead"] = wx.groupby("state")[v].shift(-1)
     wx[f"{v}_lag"] = wx.groupby("state")[v].shift(1)
+    wx[f"{v}_lag2"] = wx.groupby("state")[v].shift(2)                   # from the full series, not the panel rows
 d = deaths.merge(wx, on=["state", "date"], how="left")
 COVID = {f"{y}-{m:02d}" for y, ms in ((2020, range(3, 7)), (2021, range(4, 7))) for m in ms}
 d = d[~d.date.dt.strftime("%Y-%m").isin(COVID)]
@@ -33,6 +34,7 @@ d["sc"] = d.state + "_" + d.date.dt.month.astype(str); d["ym"] = d.date.dt.strft
 d["T"] = d.tmax_mean_anom; d["R"] = d.rain_total_anom / 100
 d["T_lead"] = d.tmax_mean_anom_lead; d["R_lead"] = d.rain_total_anom_lead / 100
 d["T_lag"] = d.tmax_mean_anom_lag; d["R_lag"] = d.rain_total_anom_lag / 100
+d["T_lag2"] = d.tmax_mean_anom_lag2
 d["H35"] = d.hot35_anom; d["H40"] = d.hot40_anom; d["HV"] = d.heavy_days_anom
 for v, src in (("ly", "killed"), ("la", "acc"), ("li", "inj")): d[v] = np.log(d[src])
 d["lcf"] = np.log(d.killed / d.acc)
@@ -86,12 +88,13 @@ d["Tbin"] = pd.cut(d["T"], [-np.inf, -1.5, -0.5, 0.5, 1.5, np.inf], labels=["<=-
 BINS = ["<=-1.5", "-1.5..-0.5", "0.5..1.5", ">1.5"]
 for lab in BINS: d[f"T bin {lab}"] = (d.Tbin == lab).astype(float)
 lagged = d.dropna(subset=["T_lag", "R_lag"]).copy()
-lagged["T_lag2"] = lagged.groupby("state")["T_lag"].shift(1).fillna(0)
+# lag 2 is taken from the full weather series (as-submitted version shifted panel rows, which crossed the excluded
+# COVID months, and zero-filled the first month); the 0-2 model uses rows with lag 2 observed
 
 fit("A joint heat+rain (deaths)", "ly", ["T", "R"])
 fit("B falsification: + leads", "ly", ["T", "R", "T_lead", "R_lead"], d.dropna(subset=["T_lead", "R_lead"]))
 fit("B + lags", "ly", ["T", "R", "T_lag", "R_lag"], lagged)
-fit("B2 lags 0-2 (displacement)", "ly", ["T", "T_lag", "T_lag2", "R", "R_lag"], lagged)
+fit("B2 lags 0-2 (displacement)", "ly", ["T", "T_lag", "T_lag2", "R", "R_lag"], lagged.dropna(subset=["T_lag2"]))
 b, V, n = fwl("ly", ["T", "T_lag", "R", "R_lag"], lagged)          # cumulative (net) effects over the month and the next
 for lab, w in (("heat, cumulative 0-1 month", np.array([1, 1, 0, 0])), ("rain, cumulative 0-1 month", np.array([0, 0, 1, 1]))):
     add("B3 cumulative", lab, float(w @ b), float(w @ V @ w), n)

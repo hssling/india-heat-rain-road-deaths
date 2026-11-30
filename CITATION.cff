@@ -7,9 +7,9 @@ authors:
     given-names: H S
     orcid: "https://orcid.org/0000-0002-4771-8285"
     affiliation: "Department of Community Medicine, Shridevi Institute of Medical Sciences and Research Hospital, Tumakuru, Karnataka, India"
-version: 1.1.0
+version: 1.2.0
 doi: "10.5281/zenodo.24061153"
-date-released: 2026-11-09
+date-released: 2026-11-30
 license: MIT
 repository-code: "https://github.com/hssling/india-heat-rain-road-deaths"
 references:

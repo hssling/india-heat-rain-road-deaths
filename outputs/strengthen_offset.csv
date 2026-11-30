@@ -1,0 +1,7 @@
+quantity,median,lo,hi
+offset share -B1/B0 (draws with B0>0),0.7155910134315491,0.054323166608810425,1.9628101587295532
+P(B0 > 0),0.99825,,
+P(B1 < 0),0.98075,,
+"P(net < same-month), i.e. P(B1 < 0)",0.98075,,
+P(offset > 50%),0.747,,
+P(net heat > 0),0.76325,,
